@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #f4f4f4;
+    font-family: sans-serif;
+  }
+  .dice-box {
+    text-align: center;
+  }
+  .dice {
+    width: 120px;
+    height: 120px;
+    background: white;
+    border: 3px solid #333;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: bold;
+    margin: 0 auto 16px auto;
+    transition: transform 0.15s;
+  }
+  button {
+    font-size: 18px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    background: #2D8CFF;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #1a73d6;
+  }
+</style>
+</head>
+<body>
+  <div class="dice-box">
+    <div class="dice" id="dice">?</div>
+    <button onclick="rollDice()">Roll Dice (1-3)</button>
+  </div>
+
+  <script>
+    function rollDice() {
+      const dice = document.getElementById('dice');
+      let rolls = 0;
+      const interval = setInterval(() => {
+        dice.textContent = Math.floor(Math.random() * 3) + 1;
+        rolls++;
+        if (rolls > 8) {
+          clearInterval(interval);
+          dice.textContent = Math.floor(Math.random() * 3) + 1;
+        }
+      }, 60);
+    }
+  </script>
+</body>
+</html>
